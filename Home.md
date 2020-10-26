@@ -1,4 +1,4 @@
-# IFCB Dashboard installation steps (Ubuntu 18)
+## IFCB Dashboard installation steps (Ubuntu 18)
 
 #### Prerequisites
 
