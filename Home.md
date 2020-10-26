@@ -1,7 +1,9 @@
+# IFCB Dashboard installation steps (Ubuntu 18)
+
 #### Prerequisites
 
-* git for Windows
-* Docker for Windows
+* git
+* Docker
 
 Some familiarity with git and [Docker](https://www.docker.com/), especially `docker-compose`
 
@@ -19,8 +21,9 @@ git clone https://github.com/joefutrelle/pyifcb
 
 #### Configure docker-compose
 
+Edit the file if needed:
 ```bash
-cp docker-compose-windows.yml docker-compose.yml
+vim docker-compose.yml
 ```
 
 #### Build and create volumes
@@ -35,12 +38,32 @@ Note that this takes a long time and downloads a lot of stuff.
 docker volume create ifcbdb_static
 docker volume create ifcbdb_pg_data
 ```
-
-#### Configure
+check that the volumes were created:
 
 ```bash
-cp nginx/ifcbdb.conf.example nginx/ifcbdb.conf
-cp ifcbdb/ifcbdb/local_settings.py.example ifcbdb/ifcbdb/local_settings.py
+docker volume ls
+```
+#### Configure
+
+Check nginx settings:
+
+```bash
+vim nginx/ifcbdb.conf
+vim ifcbdb/ifcbdb/local_settings.py
+vim ifcbdb/ifcbdb/settings.py
+```
+
+and Django settings:
+
+```bash
+vim ifcbdb/ifcbdb/local_settings.py
+vim ifcbdb/ifcbdb/settings.py
+```
+
+#### Create an admin user
+
+```bash
+docker exec -it ifcbdb python manage.py createsuperuser
 ```
 
 #### Initialize
@@ -52,8 +75,8 @@ docker-compose up -d
 *wait*
 
 ```bash
-winpty docker exec -it ifcbdb python manage.py migrate
-winpty docker exec -it ifcbdb python manage.py collectstatic
+docker exec -it ifcbdb python manage.py migrate
+docker exec -it ifcbdb python manage.py collectstatic
 ```
 
 #### Running
@@ -64,7 +87,7 @@ Bringing up
 docker-compose up -d
 ```
 
-Dashboard will respond at `localhost:8000`
+Dashboard will respond at `host_name:9000`
 
 Bringing down (do this before reboot/shutdown/sleep)
 
